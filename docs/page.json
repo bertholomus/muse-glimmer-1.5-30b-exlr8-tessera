@@ -1,0 +1,29 @@
+{
+ "name": "Muse Glimmer 1.5 30B",
+ "sub": "Meta's 30B dense model with a 1M-token context window, reasoning, tool calling, and DFlash-2 speculative drafting.",
+ "weights": [
+  {
+   "title": "EXLR8 k3",
+   "on": "1x DGX Spark",
+   "quantmark": "muse-glimmer-30b-exlr8-k3"
+  },
+  {
+   "title": "EXLR8 k4",
+   "on": "1x DGX Spark (quality option)",
+   "quantmark": "muse-glimmer-30b-exlr8-k4"
+  }
+ ],
+ "realmark": [
+  {
+   "title": "EXLR8 k3",
+   "hardware": "1x DGX Spark",
+   "score": 1570.2,
+   "grade": "A",
+   "how": "Our run on 2026-12-29 with tesserax main cd1f2530b (16/16 x 3, 0 errors, forced-tool)."
+  }
+ ],
+ "weights_text": [
+  "**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. k3 uses 3-bit trellis coding (4.26 effective bpw including BF16 embeddings and INT4 head, 13.81 GiB) and k4 uses 4-bit trellis coding (5.16 effective bpw, 16.74 GiB).",
+  "**Which one to pick.** EXLR8 k3 is the default on 1x DGX Spark (140.4 code / 218.1 structured / 260.0 C=8 tok/s, 99.78% BusinessMark Light, 14.16M FP8 KV across 16 sessions). EXLR8 k4 is available as a higher-fidelity option (0.0104 KL, 100% BusinessMark Light)."
+ ]
+}
