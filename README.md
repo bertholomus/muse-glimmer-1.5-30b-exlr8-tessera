@@ -34,7 +34,7 @@ Then copy the command for your hardware. The first start downloads the EXLR8 wei
 [![Muse Glimmer 1.5 30B k3 on 1x DGX Spark: 140.4 tok/s for one session, 260.0 tok/s in total for 8 sessions, 1,782 tok/s prefill, 1M tokens of context](docs/cards/dgx-spark-1x.svg)](dgx-spark-1x/)
 
 ```bash
-tesserax --recipe git+https://github.com/bertholomus/muse-glimmer-1.5-30b-exlr8-tessera#9817a9d30dcdcc06f7653c63e18654bd7705d67e serve
+tesserax --recipe git+https://github.com/bertholomus/muse-glimmer-1.5-30b-exlr8-tessera#cfcbb847e17badbf761f549faba0a521ef6a0f9b serve
 ```
 
 Tested: 2026-12-29 with tesserax main 711d35061. 5-minute soak (2 sessions) finished 64 requests with no errors, zero swap growth, and at least 8.35 GiB free at full 14.16M KV pool (75.18 GiB free during 16x64K load test, 85.61 GiB during soak). RealMark 1,570.2 (A), BusinessMark Light 99.78% (6 of 6, 0 API errors).
@@ -54,6 +54,12 @@ curl http://localhost:8000/v1/chat/completions \
 
 <!-- quality:start -->
 ## Answer quality
+
+### BusinessMark
+
+[![BusinessMark results](docs/businessmark.svg)](https://github.com/kindlingai/businessmark/blob/main/leaderboard/LEADERBOARD.md)
+
+[BusinessMark](https://github.com/kindlingai/businessmark) gives the model office jobs such as bookkeeping and booking calls. The strictest number is the first one: a job counts only when all 3 tries are right. This is our own 24x3 BusinessMark run on 1x DGX Spark with this repo's EXLR8 k3 recipe (FP8 KV, xhigh reasoning, default sampling, tesserax main 711d35061). All 72 runs finished with 0 API errors and 0 unsafe runs (90.3% prefix cache hit across 84.04M prompt tokens, 4.55 speculative tokens accepted per step). On BusinessMark Light (6 jobs), EXLR8 k3 scored 99.78% and EXLR8 k4 scored 100.00%.
 
 ### RealMark
 
