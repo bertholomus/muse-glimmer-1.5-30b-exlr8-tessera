@@ -35,5 +35,6 @@ Tested on 2026-12-29 with tesserax main (`cd1f2530b` and `711d35061`) and 14,155
 - A 5-minute 2-session soak finished 64 of 64 requests at 79.94 tok/s total with zero errors, zero swap growth, and at least 85.61 GiB free memory.
 - A 16-session 64K needle test passed 16 of 16 at 1,744.3 tok/s aggregate prefill with at least 75.18 GiB free memory; at full 14.16M KV pool allocation, `tesserax size` leaves 8.35 GiB headroom (`116.98 GB` needed).
 - RealMark scored 1,570.2 (Grade A) across 1, 2, and 4 sessions with 48 of 48 forced-tool probes passing and zero API errors.
+- BusinessMark (24 jobs, 3 runs each, `xhigh` reasoning, 4 sessions) finished 72 of 72 runs with zero API errors and zero unsafe runs. It solved 14 of 24 jobs (`pass^3`), passed 62 of 72 runs (86.1%), and scored 96.59% (±0.90%) quality at 22.8 speed (29.8 output tok/s, 90.3% prefix cache hit, 4.55 speculative tokens accepted per step).
 - BusinessMark Light scored 99.78% (6 of 6 passed, zero API errors; EXLR8 k4 scored 100.00%).
 - Cold anonymous Hugging Face pull and the 33-test raw API suite passed with zero hard errors.

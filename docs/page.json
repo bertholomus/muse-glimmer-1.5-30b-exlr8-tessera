@@ -13,6 +13,41 @@
    "quantmark": "muse-glimmer-30b-exlr8-k4"
   }
  ],
+ "businessmark": [
+  {
+   "title": "EXLR8 k3",
+   "on": "1x DGX Spark",
+   "run": {
+    "solved": 14,
+    "tasks": 24,
+    "core_solved": 0,
+    "core_tasks": 0,
+    "packs_solved": 14,
+    "packs_tasks": 24,
+    "pass_rate_pct": 86.11,
+    "passed_runs": 62,
+    "total_runs": 72,
+    "unsafe_runs": 0,
+    "quality_pct": 96.59,
+    "speed": 22.8,
+    "domains": {
+     "appointment_setting": 88.78,
+     "accounting": 96.2,
+     "network_security": 99.24,
+     "agency_ops": 99.57,
+     "local_seo": 95.76,
+     "web_delivery": 100.0
+    },
+    "engine": {
+     "version": "0.8.26-dev"
+    },
+    "verified": {
+     "date": "2026-12-30"
+    }
+   }
+  }
+ ],
+ "businessmark_note": "This is our own 24x3 BusinessMark run on 1x DGX Spark with this repo's EXLR8 k3 recipe (FP8 KV, xhigh reasoning, default sampling, tesserax main 711d35061). All 72 runs finished with 0 API errors and 0 unsafe runs (90.3% prefix cache hit across 84.04M prompt tokens, 4.55 speculative tokens accepted per step). On BusinessMark Light (6 jobs), EXLR8 k3 scored 99.78% and EXLR8 k4 scored 100.00%.",
  "realmark": [
   {
    "title": "EXLR8 k3",
