@@ -1,7 +1,7 @@
 # title: Muse Glimmer 1.5 30B k4
 # hardware: 1x RTX PRO 6000
 # min_tesserax: 0.8.26
-# tested: 2026-12-31 with tesserax 0.8.26 (0f7f0a84). 5.5-minute soak (4 sessions) finished 942 requests at 603.59 tok/s total with no errors or loops (+100 MiB VRAM). RealMark 3,068.6 (A), BusinessMark Light 100.00% (6 of 6, 0 API errors), BusinessMark 24x3 15 of 24 solved and 97.02% quality (72 of 72, 0 API errors).
+# tested: 2026-12-31 with tesserax 0.8.26 (0f7f0a84). 5.5-minute soak (4 sessions) finished 942 requests at 603.59 tok/s total with no errors or loops (+100 MiB VRAM), leaving at least 11.65 GiB free at full 10.62M FP8 KV pool (66.27 GiB free during soak). RealMark 3,068.6 (A), BusinessMark Light 100.00% (6 of 6, 0 API errors), BusinessMark 24x3 15 of 24 solved and 97.02% quality (72 of 72, 0 API errors).
 name = "muse-glimmer-1.5-30b"
 
 [config."generation_config.json"]

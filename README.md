@@ -32,7 +32,7 @@ At 16 concurrent sessions, aggregate decode reached 985.3 tok/s (single-session 
 
 Tested on 2026-12-31 with tesserax 0.8.26 (`0f7f0a84`) and 10,616,832 tokens of FP8 KV across 16 sessions.
 
-- A 5.5-minute 4-session soak finished 942 of 942 requests at 603.59 tok/s total with zero errors, zero loops, and flat VRAM (+100 MiB).
+- A 5.5-minute 4-session soak finished 942 of 942 requests at 603.59 tok/s total with zero errors, zero loops, and flat VRAM (+100 MiB). GPU memory stayed at least 66.27 GiB free during the soak, with 11.65 GiB headroom at full 10.62M FP8 KV allocation.
 - RealMark scored 3,068.6 (Grade A) across 1, 2, and 4 sessions (2,479.2 / 3,222.7 / 3,616.4) with 112 of 112 forced-tool probes passing and zero API errors.
 - BusinessMark (24 jobs, 3 runs each, `xhigh` reasoning, 4 sessions, hardware-agnostic EXLR8 k4 FP8 KV quality run) finished 72 of 72 runs with zero API errors, zero unsafe runs, and 0.0% hard failures. It solved 15 of 24 jobs (`pass^3`), passed 61 of 72 runs (84.7%), and scored 97.02% (±1.19%) quality (90.3% prefix cache hit across 87.11M prompt tokens).
 - BusinessMark Light scored 100.00% (6 of 6 passed, zero API errors).
