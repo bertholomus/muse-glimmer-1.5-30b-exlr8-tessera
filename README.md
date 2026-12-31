@@ -47,10 +47,10 @@ Tested: 2026-12-29 with tesserax main 711d35061. 5-minute soak (2 sessions) fini
 [![Muse Glimmer 1.5 30B k4 on 1x RTX PRO 6000: 430.6 tok/s for one session, 749.6 tok/s in total for 8 sessions, 4,872 tok/s prefill, 1M tokens of context](docs/cards/rtx-pro-6000-1x.svg)](rtx-pro-6000-1x/)
 
 ```bash
-tesserax --recipe git+https://github.com/bertholomus/muse-glimmer-1.5-30b-exlr8-tessera#edfa9c6afdda4bd75fd774955c3169b168b625a5 serve
+tesserax --recipe git+https://github.com/bertholomus/muse-glimmer-1.5-30b-exlr8-tessera#abcb71f2ca6757c424e443c0ba78b4c8c4c7073f serve
 ```
 
-Tested: 2026-12-31 with tesserax 0.8.26 (0f7f0a84). 5.5-minute soak (4 sessions) finished 942 requests at 603.59 tok/s total with no errors or loops (+100 MiB VRAM), leaving at least 11.65 GiB free at full 10.62M FP8 KV pool (66.27 GiB free during soak). RealMark 3,068.6 (A), BusinessMark Light 100.00% (6 of 6, 0 API errors), BusinessMark 24x3 15 of 24 solved and 97.02% quality (72 of 72, 0 API errors).
+Tested: 2026-12-31 with tesserax 0.8.26. 5.5-minute soak (4 sessions) finished 942 requests at 603.59 tok/s total with no errors or loops (+100 MiB VRAM), leaving at least 11.65 GiB free at full 10.62M FP8 KV pool (66.27 GiB free during soak). RealMark 3,068.6 (A), BusinessMark Light 100.00% (6 of 6, 0 API errors), BusinessMark 24x3 15 of 24 solved and 97.02% quality (72 of 72, 0 API errors).
 
 **[Recipe and full results](rtx-pro-6000-1x/)**
 <!-- recipes:end -->
