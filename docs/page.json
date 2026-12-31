@@ -4,7 +4,7 @@
  "weights": [
   {
    "title": "EXLR8 k4",
-   "on": "1x RTX PRO 6000 (default), 1x DGX Spark (quality option)",
+   "on": "1x RTX PRO 6000 (default), Mac Studio 256 GB (default), 1x DGX Spark (quality option)",
    "quantmark": "muse-glimmer-30b-exlr8-k4"
   },
   {
@@ -78,8 +78,20 @@
    }
   }
  ],
- "businessmark_note": "These are our own 24x3 BusinessMark runs (FP8 KV, xhigh reasoning, default sampling, tesserax 0.8.26). EXLR8 k4 (hardware-agnostic quality run matching the 1x RTX PRO 6000 recipe) finished 72 of 72 runs with 0 API errors and 0 unsafe runs (15 of 24 solved, 97.02% quality, 90.3% prefix cache hit across 87.11M prompt tokens). EXLR8 k3 on 1x DGX Spark finished 72 of 72 runs with 0 API errors and 0 unsafe runs (14 of 24 solved, 96.59% quality, 90.3% prefix cache hit across 84.04M prompt tokens, 4.55 speculative tokens accepted per step). On BusinessMark Light (6 jobs), EXLR8 k4 scored 100.00% and EXLR8 k3 scored 99.78%.",
+ "businessmark_note": "These are our own 24x3 BusinessMark runs (FP8 KV, xhigh reasoning, default sampling, tesserax 0.8.26). EXLR8 k4 (hardware-agnostic quality run matching the 1x RTX PRO 6000 recipe) finished 72 of 72 runs with 0 API errors and 0 unsafe runs (15 of 24 solved, 97.02% quality, 90.3% prefix cache hit across 87.11M prompt tokens). EXLR8 k3 on 1x DGX Spark finished 72 of 72 runs with 0 API errors and 0 unsafe runs (14 of 24 solved, 96.59% quality, 90.3% prefix cache hit across 84.04M prompt tokens, 4.55 speculative tokens accepted per step). On BusinessMark Light (6 jobs), EXLR8 k4 scored 100.00% on 1x RTX PRO 6000 and 99.65% (6 of 6 solved, speed 106.6, 0 API errors) on Mac Studio 256 GB (M5 Ultra, BF16 KV, tesserax 0.8.27); EXLR8 k3 scored 99.78% on 1x DGX Spark.",
  "realmark": [
+  {
+   "title": "EXLR8 k4",
+   "hardware": "Mac Studio, 256 GB",
+   "score": 2117.0,
+   "grade": "A",
+   "c": {
+    "1": 1659.6,
+    "2": 2316.9,
+    "4": 2467.6
+   },
+   "how": "Our run on 2026-12-31 on Apple M5 Ultra with tesserax 0.8.27 (bb820b51, 16/16 x 3 across 1, 2, and 4 sessions, 99.6% prefix cache hit, 0 API errors)."
+  },
   {
    "title": "EXLR8 k4",
    "hardware": "1x RTX PRO 6000",
@@ -102,6 +114,6 @@
  ],
  "weights_text": [
   "**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. k4 uses 4-bit trellis coding (5.16 effective bpw including BF16 embeddings and INT4 head, 16.74 GiB) and k3 uses 3-bit trellis coding (4.26 effective bpw, 13.81 GiB).",
-  "**Which one to pick.** EXLR8 k4 is the default on 1x RTX PRO 6000 (430.6 code / 596.9 structured / 985.3 C=16 tok/s, 10.62M FP8 KV across 16 sessions, 100% BusinessMark Light, 15 of 24 BusinessMark 24x3 solved). EXLR8 k3 is the default on 1x DGX Spark (140.4 code / 218.1 structured / 260.0 C=8 tok/s, 14.16M FP8 KV across 16 sessions, 99.78% BusinessMark Light)."
+  "**Which one to pick.** EXLR8 k4 is the default on 1x RTX PRO 6000 (430.6 code / 596.9 structured / 985.3 C=16 tok/s, 10.62M FP8 KV across 16 sessions, 100% BusinessMark Light, 15 of 24 BusinessMark 24x3 solved) and Mac Studio 256 GB M5 Ultra (296.0 code / 462.6 structured / 493.4 C=16 tok/s, 12M lossless BF16 KV across 16 sessions, 99.65% BusinessMark Light). EXLR8 k3 is the default on 1x DGX Spark (140.4 code / 218.1 structured / 260.0 C=8 tok/s, 14.16M FP8 KV across 16 sessions, 99.78% BusinessMark Light)."
  ]
 }
