@@ -1,0 +1,51 @@
+# title: Muse Glimmer 1.5 30B k4
+# hardware: Mac Studio, 256 GB
+# min_tesserax: 0.8.27
+# tested: 2026-12-31 with tesserax 0.8.27. 5-minute soak (4 sessions) finished 346 requests at 222.36 tok/s total with no errors, loops, or swapouts, leaving 55.43 GiB wired headroom at full 12M BF16 KV pool. RealMark 2,117.0 (A), BusinessMark Light 99.65% (6 of 6, 0 API errors).
+name = "muse-glimmer-1.5-30b"
+
+[config."generation_config.json"]
+min_p = 0.05
+temperature = 1.0
+top_k = 20
+top_p = 0.95
+
+[lower]
+compute = "bf16"
+shape = [
+  ["trellis_metal:swiglu_gu_fuse", 0],
+  ["trellis_metal:a8_min_rows", 32],
+  ["trellis_metal:a8_split_rows", 256],
+  ["trellis_metal:a8_deq_min_rows", 512],
+  ["attn_metal:prefill_min_rows", 129],
+  ["sunk_dec_metal:max_rows", 128],
+  ["spec:tree_width", 8],
+  ["spec:tree_depth", 15],
+  ["spec:tree_temp", 1800],
+  ["spec:gumbel_coupled", 1],
+  ["spec:tree_gumbel_tau", 1200],
+  ["spec:tree_gumbel_mix", 350],
+  ["spec:dflash_overlap", 1],
+  ["spec:tree_budget", 16],
+]
+
+[serve]
+act_dtype = "dense=int8"
+draft_quant = "int4"
+guided = true
+head_dtype = "int4_g32"
+kv_cache_tokens = 12582912
+kv_dtype = "bf16"
+manifest = "k4"
+max_batch_rows = 2048
+max_model_len = 1048576
+reuse_prefix = true
+sampling_defaults = "model"
+served_model_name = "muse-glimmer-1.5-30b"
+slots = 16
+spec_adaptive = true
+task = "generate"
+
+[weights]
+hf = "kindlingai/muse-glimmer-1.5-30b-exlr8@b29834a44f8ca7c15b0863c9fcc7ce7112391bf1"
+extra = { draft = "meta-models/Muse-Glimmer-1.5-30B-assistant@f8417c127ef82fd30337acd210ea2a89c9f9f65c" }
