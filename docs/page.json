@@ -3,17 +3,48 @@
  "sub": "Meta's 30B dense model with a 1M-token context window, reasoning, tool calling, and DFlash-2 speculative drafting.",
  "weights": [
   {
-   "title": "EXLR8 k3",
-   "on": "1x DGX Spark",
-   "quantmark": "muse-glimmer-30b-exlr8-k3"
+   "title": "EXLR8 k4",
+   "on": "1x RTX PRO 6000 (default), 1x DGX Spark (quality option)",
+   "quantmark": "muse-glimmer-30b-exlr8-k4"
   },
   {
-   "title": "EXLR8 k4",
-   "on": "1x DGX Spark (quality option)",
-   "quantmark": "muse-glimmer-30b-exlr8-k4"
+   "title": "EXLR8 k3",
+   "on": "1x DGX Spark (default)",
+   "quantmark": "muse-glimmer-30b-exlr8-k3"
   }
  ],
  "businessmark": [
+  {
+   "title": "EXLR8 k4",
+   "on": "1x RTX PRO 6000 recipe (EXLR8 k4 FP8 KV)",
+   "run": {
+    "solved": 15,
+    "tasks": 24,
+    "core_solved": 0,
+    "core_tasks": 0,
+    "packs_solved": 15,
+    "packs_tasks": 24,
+    "pass_rate_pct": 84.72,
+    "passed_runs": 61,
+    "total_runs": 72,
+    "unsafe_runs": 0,
+    "quality_pct": 97.02,
+    "domains": {
+     "appointment_setting": 89.26,
+     "accounting": 97.41,
+     "network_security": 99.16,
+     "agency_ops": 99.61,
+     "local_seo": 96.67,
+     "web_delivery": 100.0
+    },
+    "engine": {
+     "version": "0.8.26"
+    },
+    "verified": {
+     "date": "2026-12-31"
+    }
+   }
+  },
   {
    "title": "EXLR8 k3",
    "on": "1x DGX Spark",
@@ -47,8 +78,20 @@
    }
   }
  ],
- "businessmark_note": "This is our own 24x3 BusinessMark run on 1x DGX Spark with this repo's EXLR8 k3 recipe (FP8 KV, xhigh reasoning, default sampling, tesserax main 711d35061). All 72 runs finished with 0 API errors and 0 unsafe runs (90.3% prefix cache hit across 84.04M prompt tokens, 4.55 speculative tokens accepted per step). On BusinessMark Light (6 jobs), EXLR8 k3 scored 99.78% and EXLR8 k4 scored 100.00%.",
+ "businessmark_note": "These are our own 24x3 BusinessMark runs (FP8 KV, xhigh reasoning, default sampling, tesserax 0.8.26). EXLR8 k4 (hardware-agnostic quality run matching the 1x RTX PRO 6000 recipe) finished 72 of 72 runs with 0 API errors and 0 unsafe runs (15 of 24 solved, 97.02% quality, 90.3% prefix cache hit across 87.11M prompt tokens). EXLR8 k3 on 1x DGX Spark finished 72 of 72 runs with 0 API errors and 0 unsafe runs (14 of 24 solved, 96.59% quality, 90.3% prefix cache hit across 84.04M prompt tokens, 4.55 speculative tokens accepted per step). On BusinessMark Light (6 jobs), EXLR8 k4 scored 100.00% and EXLR8 k3 scored 99.78%.",
  "realmark": [
+  {
+   "title": "EXLR8 k4",
+   "hardware": "1x RTX PRO 6000",
+   "score": 3068.6,
+   "grade": "A",
+   "c": {
+    "1": 2479.2,
+    "2": 3222.7,
+    "4": 3616.4
+   },
+   "how": "Our run on 2026-12-31 with tesserax 0.8.26 (0f7f0a84, 112/112 probes across 1, 2, and 4 sessions, 0 API errors)."
+  },
   {
    "title": "EXLR8 k3",
    "hardware": "1x DGX Spark",
@@ -58,7 +101,7 @@
   }
  ],
  "weights_text": [
-  "**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. k3 uses 3-bit trellis coding (4.26 effective bpw including BF16 embeddings and INT4 head, 13.81 GiB) and k4 uses 4-bit trellis coding (5.16 effective bpw, 16.74 GiB).",
-  "**Which one to pick.** EXLR8 k3 is the default on 1x DGX Spark (140.4 code / 218.1 structured / 260.0 C=8 tok/s, 99.78% BusinessMark Light, 14.16M FP8 KV across 16 sessions). EXLR8 k4 is available as a higher-fidelity option (0.0104 KL, 100% BusinessMark Light)."
+  "**What the names mean.** [EXLR8](https://github.com/kindlingai/exlr8) is Kindling AI's weight format. k4 uses 4-bit trellis coding (5.16 effective bpw including BF16 embeddings and INT4 head, 16.74 GiB) and k3 uses 3-bit trellis coding (4.26 effective bpw, 13.81 GiB).",
+  "**Which one to pick.** EXLR8 k4 is the default on 1x RTX PRO 6000 (430.6 code / 596.9 structured / 985.3 C=16 tok/s, 10.62M FP8 KV across 16 sessions, 100% BusinessMark Light, 15 of 24 BusinessMark 24x3 solved). EXLR8 k3 is the default on 1x DGX Spark (140.4 code / 218.1 structured / 260.0 C=8 tok/s, 14.16M FP8 KV across 16 sessions, 99.78% BusinessMark Light)."
  ]
 }
