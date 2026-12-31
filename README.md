@@ -49,10 +49,10 @@ Needs tesserax 0.8.26 or newer. Tested: 2026-12-29 with tesserax main 711d35061.
 
 ```bash
 ulimit -n 10240   # macOS allows 256 open files by default, and loading can need more
-tesserax --recipe git+https://github.com/bertholomus/muse-glimmer-1.5-30b-exlr8-tessera#49f9739f5aad3a5a6a285e4f1545b4586e711335 serve
+tesserax --recipe git+https://github.com/bertholomus/muse-glimmer-1.5-30b-exlr8-tessera#5368f95e20269d719ff7120423651b72fbb400b3 serve
 ```
 
-Needs tesserax 0.8.27 or newer. Tested: 2026-12-31 with tesserax 0.8.27. 5-minute soak (4 sessions) finished 346 requests at 222.36 tok/s total with no errors, loops, or swapouts, leaving 55.43 GiB wired headroom at full 12M BF16 KV pool. RealMark 2,117.0 (A), BusinessMark Light 99.65% (6 of 6, 0 API errors).
+Needs tesserax 0.8.27 or newer. Tested: 2026-12-31 with tesserax 0.8.27. 5-minute soak (4 sessions) finished 346 requests at 222.36 tok/s total with no errors, loops, or swapouts, peak RSS 35.3 GiB at boot and 55.43 GiB wired headroom at full 12M BF16 KV pool. RealMark 2,117.0 (A), BusinessMark Light 99.65% (6 of 6, 0 API errors).
 
 **[Recipe and full results](mac-studio-256gb/)**
 
