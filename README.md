@@ -36,10 +36,10 @@ Then copy the command for your hardware. The first start downloads the EXLR8 wei
 [![Muse Glimmer 1.5 30B k3 on 1x DGX Spark: 140.4 tok/s for one session, 260.0 tok/s in total for 8 sessions, 1,782 tok/s prefill, 1M tokens of context](docs/cards/dgx-spark-1x.svg)](dgx-spark-1x/)
 
 ```bash
-tesserax --recipe git+https://github.com/bertholomus/muse-glimmer-1.5-30b-exlr8-tessera#2716636b738c7fdba6715d89927f7b7901fc5eb7 serve
+tesserax --recipe git+https://github.com/bertholomus/muse-glimmer-1.5-30b-exlr8-tessera#8e40eaa2ffd6b7412fc440ba1f59dae0c86c8c08 serve
 ```
 
-Needs tesserax 0.8.26 or newer. Tested: 2026-12-29 with tesserax main 711d35061 (speed) and a test build made shortly before it (soak, RealMark, BusinessMark Light). 5-minute soak (2 sessions) finished 64 requests with no errors, zero swap growth, and at least 8.35 GiB free at full 14.16M KV pool (75.18 GiB free during 16x64K load test, 85.61 GiB during soak). RealMark 1,570.2 (A), BusinessMark Light 99.78% (6 of 6, 0 API errors).
+Needs tesserax 0.8.26 or newer. Tested: 2026-12-29 with tesserax main 711d35061. Speed was measured on that build. The soak, RealMark and BusinessMark Light ran on our test build made shortly before it. 5-minute soak (2 sessions) finished 64 requests with no errors, zero swap growth, and at least 8.35 GiB free at full 14.16M KV pool (75.18 GiB free during 16x64K load test, 85.61 GiB during soak). RealMark 1,570.2 (A), BusinessMark Light 99.78% (6 of 6, 0 API errors).
 
 **[Recipe and full results](dgx-spark-1x/)**
 
