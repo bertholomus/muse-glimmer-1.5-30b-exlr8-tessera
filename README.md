@@ -30,7 +30,7 @@ The run passed all four correctness checks (count to 200 at 229.4 tok/s, 128K ne
 
 ## Load test and quality
 
-Tested on 2026-12-29 with tesserax main (`cd1f2530b` and `711d35061`) and 14,155,776 tokens of FP8 KV across 16 sessions (`kv:initial_rows = 262144` lazy KV growth).
+All tests used 14,155,776 tokens of FP8 KV across 16 sessions (`kv:initial_rows = 262144` lazy KV growth). The speed table and the full BusinessMark ran on tesserax main `711d35061`. The soak, needle test, RealMark and BusinessMark Light ran on 2026-12-29 on our own test build, made shortly before the same kernel changes merged. Those changes are in tesserax 0.8.26.
 
 - A 5-minute 2-session soak finished 64 of 64 requests at 79.94 tok/s total with zero errors, zero swap growth, and at least 85.61 GiB free memory.
 - A 16-session 64K needle test passed 16 of 16 at 1,744.3 tok/s aggregate prefill with at least 75.18 GiB free memory; at full 14.16M KV pool allocation, `tesserax size` leaves 8.35 GiB headroom (`116.98 GB` needed).
