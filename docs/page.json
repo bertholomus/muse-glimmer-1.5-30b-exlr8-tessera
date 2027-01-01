@@ -109,7 +109,7 @@
    "hardware": "1x DGX Spark",
    "score": 1570.2,
    "grade": "A",
-   "how": "Our run on 2026-12-29 with tesserax main cd1f2530b (16/16 x 3, 0 errors, forced-tool)."
+   "how": "Our run on 2026-12-29 on a test build made shortly before tesserax 0.8.26 (16/16 x 3, 0 errors, forced-tool)."
   }
  ],
  "weights_text": [
